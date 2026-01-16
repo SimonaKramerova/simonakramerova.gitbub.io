@@ -1,0 +1,123 @@
+body {
+    font-family: Arial, sans-serif;
+    /* Tvé původní pozadí */
+    background: url('obrazky/home.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    /* Centrování obsahu */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #770c0c6b;
+    padding: 20px;
+    text-align: center;
+    z-index: 10;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Herní karta v Dark Modu */
+/* Herní karta (formulář) */
+.form-container {
+    background: rgba(30, 30, 45, 0.95);
+    border: 2px solid #b91010;;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    position: relative;
+    backdrop-filter: blur(5px);
+    margin-top: 30px; /* Prostor pro ikonku */
+}
+
+/* Modré kolečko s ikonkou školy nahoře */
+.form-container::before {
+    font-family: "Font Awesome 6 Free"; /* Odkaz na knihovnu */
+    font-weight: 900; /* Nutné pro Solid ikony */
+    content: "\e56c"; /* Unicode pro fa-school-circle-exclamation */
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e2d; /* Tmavé pozadí vnitřku, aby ikonka vynikla */
+    color: #ff4747; /* Tvoje červená barva pro ikonku */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    border: 3px solid #b91010;; /* Modrý okraj ladící s kartou */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: 20;
+}
+
+#story {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #e0e0e0;
+}
+
+/* Mřížka pro tlačítka - 2 vedle sebe jako ve formuláři */
+#controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Tlačítka jako interaktivní pole formuláře */
+button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #444;
+    padding: 15px;
+    color: white;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+button:hover {
+    background: rgba(126, 12, 12, 0.2);
+    border-color: #b31313;
+    transform: translateY(-2px);
+}
+
+/* Číslovaná kolečka u tlačítek */
+.btn-number {
+    background: #b91010;
+    color: rgb(0, 0, 0);
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Pokud je jen jedno tlačítko (Restart/Výhra), roztáhne se na celou šířku */
+button.full-width {
+    grid-column: span 2;
+    justify-content: center;
+}
